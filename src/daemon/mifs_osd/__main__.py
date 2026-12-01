@@ -31,7 +31,6 @@ def main():
     stop = threading.Event()
 
     def on_change(feature, value, icon):
-        log.info('%s = 0x%02x -> %s', feature, value, icon)
         GLib.idle_add(service.emit_osd, feature, value, icon)
 
     def worker():

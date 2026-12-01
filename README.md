@@ -153,13 +153,13 @@ curl -fsSL https://raw.githubusercontent.com/zyp556678/mechrevo-wujie14-osd/main
 
 ```bash
 # GNOME 桌面（如 Fedora Workstation，已兼容 GNOME Shell 50 / 51）：
-sudo dnf install ./mechrevo-wujie14-osd-1.2.1-1.fc45.noarch.rpm \
-                 ./mechrevo-wujie14-osd-gnome-1.2.1-1.fc45.noarch.rpm \
+sudo dnf install ./mechrevo-wujie14-osd-1.2.2-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-gnome-1.2.2-1.fc45.noarch.rpm \
                  ./acpi-call-dkms-1.2.2-1.fc45.noarch.rpm
 
 # KDE Plasma 桌面：
-sudo dnf install ./mechrevo-wujie14-osd-1.2.1-1.fc45.noarch.rpm \
-                 ./mechrevo-wujie14-osd-kde-1.2.1-1.fc45.noarch.rpm \
+sudo dnf install ./mechrevo-wujie14-osd-1.2.2-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-kde-1.2.2-1.fc45.noarch.rpm \
                  ./acpi-call-dkms-1.2.2-1.fc45.noarch.rpm
 ```
 

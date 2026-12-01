@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 %global ext_uuid mifs-osd@local
-%global pkg_version %{?_version}%{!?_version:1.2.1}
+%global pkg_version %{?_version}%{!?_version:1.2.2}
 
 Name:           mechrevo-wujie14-osd
 Version:        %{pkg_version}
@@ -192,6 +192,9 @@ systemctl reload dbus.service >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/autostart/mifs-osd-kde.desktop
 
 %changelog
+* Tue Dec 01 2026 zyp556678 <taitanyunluo2@126.com> - 1.2.2-1
+- Ignore external keyboard backlight changes from UPower (e.g. idle dim/wake)
+
 * Tue Dec 01 2026 zyp556678 <taitanyunluo2@126.com> - 1.2.1-1
 - Recommend acpi-call-dkms and ship one-click Fedora installer
 
