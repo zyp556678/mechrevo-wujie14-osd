@@ -63,4 +63,11 @@ echo "  upload this one to extensions.gnome.org"
 
 # --- Debian package -------------------------------------------------------
 # Built by its own script, which is also usable on its own.
-"$REPO/tools/build_deb.sh" "$VERSION"
+if command -v dpkg-deb >/dev/null 2>&1; then
+    "$REPO/tools/build_deb.sh" "$VERSION"
+fi
+
+# --- RPM packages (Fedora / RHEL-family) ----------------------------------
+if command -v rpmbuild >/dev/null 2>&1; then
+    "$REPO/tools/build_rpm.sh" "$VERSION"
+fi

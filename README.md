@@ -135,10 +135,35 @@ trigger = 0               ; 设置界面靠自增这个值触发一次真实预�
 | 发布包 | 给谁 | 装法 |
 |---|---|---|
 | `mechrevo-wujie14-osd_<版本>_all.deb` | Debian / Ubuntu + **KDE Plasma** | `sudo apt install ./xxx.deb` |
+| `mechrevo-wujie14-osd-<版本>.noarch.rpm` + `-gnome` / `-kde` | **Fedora**（GNOME / KDE Plasma） | `sudo dnf install ./mechrevo-wujie14-osd-*.rpm` |
 | `mifs-osd-gnome-extension-<版本>.zip` | **GNOME** | extensions.gnome.org，或 `gnome-extensions install` |
 | `mechrevo-wujie14-osd-<版本>.zip` | 手动安装（开发 / 其它发行版） | 解压后 `pkexec ./install.sh` |
 
 之所以不合成一个包：两个前端各有一整套自己的代码，塞在一起等于让每个用户都拖着一份自己跑不了的桌面的代码。而且 GNOME 扩展还要单独上传到 extensions.gnome.org，那样磁盘上会出现两份同样的 JS 却分不清在跑哪一份。
+
+### Fedora（RPM 子包）
+
+RPM 由单个 `rpm/mechrevo-wujie14-osd.spec` 拆分为三个包，按桌面按需安装：
+
+```bash
+# GNOME 桌面（如 Fedora Workstation，已兼容 GNOME Shell 50 / 51）：
+sudo dnf install ./mechrevo-wujie14-osd-1.2.0-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-gnome-1.2.0-1.fc45.noarch.rpm
+# 重新登录或重启 Shell 后启用扩展：
+gnome-extensions enable mifs-osd@local
+
+# KDE Plasma 桌面：
+sudo dnf install ./mechrevo-wujie14-osd-1.2.0-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-kde-1.2.0-1.fc45.noarch.rpm
+```
+
+> 注意：Fedora 官方源未打包 `acpi_call`，守护进程 `mifs-osdd` 启动前需要自行安装/编译并加载 `acpi_call` 内核模块（`/proc/acpi/call`）。
+
+本地构建 RPM（输出到 `dist/`）：
+
+```bash
+./tools/build_rpm.sh
+```
 
 ### KDE Plasma（推荐 deb）
 
@@ -201,7 +226,7 @@ pkexec ./uninstall.sh    # 或 sudo ./uninstall.sh
 
 公共：`acpi-call-dkms`（Secure Boot 下需要完成 MOK 注册）。
 
-GNOME 版：`gjs`、GTK4、libadwaita、GNOME Shell 50+。
+GNOME 版：`gjs`、GTK4、libadwaita、GNOME Shell 50+（已适配 50 / 51）。
 
 KDE 版：`python3-pyqt6`、`python3-pyqt6.qtqml`、`layer-shell-qt`、`qml6-module-org-kde-layershell`。Plasma 自带，一般不用手动装；`install.sh` 会检查并在缺失时提示 apt 命令。
 
@@ -274,7 +299,8 @@ src/kde/mifs_osd_kde/    KDE 渲染器
   __main__.py            D-Bus 订阅 + 配置监听
 src/kde/mifs_osd_settings/      KDE 设置界面
 desktop/                 自启动项与应用入口
-tools/                   开发用 CLI、图标提取、测试脚本
+rpm/                     Fedora RPM spec 文件
+tools/                   开发用 CLI、图标提取、deb/rpm 打包与测试脚本
 ```
 
 ## 已知限制
