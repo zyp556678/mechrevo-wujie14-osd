@@ -33,8 +33,20 @@ rpmbuild --define "_topdir $TOPDIR" --define "_version $VERSION" -ba "$TOPDIR/SP
 
 OUT="$REPO/dist"
 mkdir -p "$OUT"
-rm -f "$OUT/${NAME}"-*.rpm
+rm -f "$OUT/${NAME}"-*.rpm "$OUT"/acpi-call-dkms-*.rpm
 cp -a "$TOPDIR"/RPMS/noarch/*.rpm "$TOPDIR"/SRPMS/*.rpm "$OUT/"
+
+# --- acpi-call-dkms companion RPM ------------------------------------------
+ACPI_VER="1.2.2"
+ACPI_SRC="$TOPDIR/acpi_call-${ACPI_VER}"
+echo "==> Fetching nix-community/acpi_call (${ACPI_VER}) for acpi-call-dkms"
+git clone --depth 1 \
+    https://github.com/nix-community/acpi_call.git "$ACPI_SRC"
+rm -rf "$ACPI_SRC/.git"
+tar -C "$TOPDIR" -czf "$TOPDIR/SOURCES/acpi_call-${ACPI_VER}.tar.gz" "acpi_call-${ACPI_VER}"
+cp "$REPO/rpm/acpi-call-dkms.spec" "$TOPDIR/SPECS/acpi-call-dkms.spec"
+rpmbuild --define "_topdir $TOPDIR" -ba "$TOPDIR/SPECS/acpi-call-dkms.spec"
+cp -a "$TOPDIR"/RPMS/noarch/acpi-call-dkms-*.rpm "$TOPDIR"/SRPMS/acpi-call-dkms-*.rpm "$OUT/"
 
 echo
 echo "==> built RPMs in $OUT:"

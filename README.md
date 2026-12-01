@@ -141,25 +141,31 @@ trigger = 0               ; 设置界面靠自增这个值触发一次真实预�
 
 之所以不合成一个包：两个前端各有一整套自己的代码，塞在一起等于让每个用户都拖着一份自己跑不了的桌面的代码。而且 GNOME 扩展还要单独上传到 extensions.gnome.org，那样磁盘上会出现两份同样的 JS 却分不清在跑哪一份。
 
-### Fedora（RPM 子包）
+### Fedora（一键安装 / RPM 子包）
 
-RPM 由单个 `rpm/mechrevo-wujie14-osd.spec` 拆分为三个包，按桌面按需安装：
+一行命令自动识别桌面（GNOME / KDE）、补齐当前内核头文件并安装主包 + 桌面前端 + `acpi-call-dkms`：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zyp556678/mechrevo-wujie14-osd/main/install-fedora.sh | bash
+```
+
+也可以从 [Releases](../../releases) 下载 RPM 手动安装（由 `rpm/mechrevo-wujie14-osd.spec` 拆分为主包与 `-gnome`/`-kde` 子包，并附带 `acpi-call-dkms`）：
 
 ```bash
 # GNOME 桌面（如 Fedora Workstation，已兼容 GNOME Shell 50 / 51）：
-sudo dnf install ./mechrevo-wujie14-osd-1.2.0-1.fc45.noarch.rpm \
-                 ./mechrevo-wujie14-osd-gnome-1.2.0-1.fc45.noarch.rpm
-# 重新登录或重启 Shell 后启用扩展：
-gnome-extensions enable mifs-osd@local
+sudo dnf install ./mechrevo-wujie14-osd-1.2.1-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-gnome-1.2.1-1.fc45.noarch.rpm \
+                 ./acpi-call-dkms-1.2.2-1.fc45.noarch.rpm
 
 # KDE Plasma 桌面：
-sudo dnf install ./mechrevo-wujie14-osd-1.2.0-1.fc45.noarch.rpm \
-                 ./mechrevo-wujie14-osd-kde-1.2.0-1.fc45.noarch.rpm
+sudo dnf install ./mechrevo-wujie14-osd-1.2.1-1.fc45.noarch.rpm \
+                 ./mechrevo-wujie14-osd-kde-1.2.1-1.fc45.noarch.rpm \
+                 ./acpi-call-dkms-1.2.2-1.fc45.noarch.rpm
 ```
 
-> 注意：Fedora 官方源未打包 `acpi_call`，守护进程 `mifs-osdd` 启动前需要自行安装/编译并加载 `acpi_call` 内核模块（`/proc/acpi/call`）。
+> **关于 Secure Boot 与 GNOME 扩展**：若本机开启了 Secure Boot，首次安装 `acpi-call-dkms` 后需要按脚本提示完成一次 MOK 证书录入并重启（UEFI 安全策略限制）；GNOME 版脚本已预先写入启用列表，注销重登（或重启）后自动生效。
 
-本地构建 RPM（输出到 `dist/`）：
+本地构建全套 RPM（含 `acpi-call-dkms`，输出到 `dist/`）：
 
 ```bash
 ./tools/build_rpm.sh
@@ -299,7 +305,8 @@ src/kde/mifs_osd_kde/    KDE 渲染器
   __main__.py            D-Bus 订阅 + 配置监听
 src/kde/mifs_osd_settings/      KDE 设置界面
 desktop/                 自启动项与应用入口
-rpm/                     Fedora RPM spec 文件
+rpm/                     Fedora RPM spec 文件（含 acpi-call-dkms）
+install-fedora.sh        Fedora 一键安装脚本
 tools/                   开发用 CLI、图标提取、deb/rpm 打包与测试脚本
 ```
 

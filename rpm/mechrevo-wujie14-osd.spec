@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 %global ext_uuid mifs-osd@local
-%global pkg_version %{?_version}%{!?_version:1.2.0}
+%global pkg_version %{?_version}%{!?_version:1.2.1}
 
 Name:           mechrevo-wujie14-osd
 Version:        %{pkg_version}
@@ -19,6 +19,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       python3
 Requires:       python3-gobject
 Requires:       dbus
+Recommends:     acpi-call-dkms
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -191,6 +192,9 @@ systemctl reload dbus.service >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/autostart/mifs-osd-kde.desktop
 
 %changelog
+* Tue Dec 01 2026 zyp556678 <taitanyunluo2@126.com> - 1.2.1-1
+- Recommend acpi-call-dkms and ship one-click Fedora installer
+
 * Tue Dec 01 2026 zyp556678 <taitanyunluo2@126.com> - 1.2.0-1
 - Add Fedora/RPM packaging with daemon, -gnome, and -kde subpackages
 - Add GNOME Shell 51 compatibility in metadata.json
